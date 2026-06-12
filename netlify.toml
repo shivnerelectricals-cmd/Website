@@ -1,6 +1,16 @@
 [build]
   publish = "."
 
+# --- Maintenance mode -------------------------------------------------
+# Routes the whole site to maintenance.html.
+# To bring the live site back, comment out (or delete) this block and redeploy.
+[[redirects]]
+  from = "/*"
+  to = "/maintenance.html"
+  status = 302
+  force = true
+# ----------------------------------------------------------------------
+
 [[headers]]
   for = "/*"
   [headers.values]
